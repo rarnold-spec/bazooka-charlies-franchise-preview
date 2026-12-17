@@ -250,13 +250,15 @@ input:focus,select:focus,textarea:focus{outline:3px solid rgba(250,178,38,.75);b
 .cand .c b{display:block;font:400 21px/1.15 var(--display);text-transform:uppercase;color:var(--red);margin-bottom:8px;position:relative}
 .cand .c p{font-size:15.5px;color:var(--muted);position:relative}
 
-/* Process */
-.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:58px;position:relative}
-.steps:before{content:"";position:absolute;left:8%;right:8%;top:33px;height:4px;background:repeating-linear-gradient(90deg,var(--red) 0 14px,transparent 14px 24px)}
-.step{position:relative;text-align:center}
-.step .n{width:68px;height:68px;margin:0 auto 16px;border-radius:50%;background:var(--navy);color:var(--gold);font:400 30px/68px var(--display);border:4px solid var(--off);box-shadow:0 0 0 3px var(--red)}
-.step h3{font:400 17px/1.15 var(--display);text-transform:uppercase;color:var(--navy);margin-bottom:8px}
-.step p{font-size:14px;color:var(--muted);line-height:1.5}
+/* Process (Everguard timeline structure, Bazooka branding) */
+.timeline{list-style:none;margin:52px auto 0;max-width:980px;display:grid;gap:18px;padding:0}
+.tl{display:grid;grid-template-columns:96px 1fr;gap:26px;align-items:start;background:#fff;border:1px solid var(--line);border-left:6px solid var(--red);border-radius:var(--radius);padding:28px 32px;box-shadow:0 10px 28px rgba(0,34,61,.08)}
+.tl .n{width:78px;height:78px;border-radius:50%;background:var(--navy);color:var(--gold);font:400 34px/78px var(--display);text-align:center;box-shadow:0 0 0 4px var(--beige),0 0 0 6px var(--gold)}
+.tl .k{display:block;font:600 12.5px var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin-bottom:6px}
+.tl h3{font:400 24px/1.12 var(--display);text-transform:uppercase;color:var(--navy);margin-bottom:10px;letter-spacing:.01em}
+.tl p{color:var(--muted);font-size:16px;line-height:1.6}
+.tl a.inl{display:inline-block;margin-top:12px;font:600 13px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--red);text-decoration:none;border-bottom:2px solid var(--gold)}
+.tl a.inl:hover{color:var(--navy)}
 
 /* FAQ */
 .faq-wrap{max-width:860px;margin:48px auto 0;display:grid;gap:12px}
@@ -310,7 +312,6 @@ footer a{color:#fff}
   .strip figure{scroll-snap-align:start}
   .adv,.cand{grid-template-columns:1fr 1fr}
   .market,.support,.apply-grid,.foot{grid-template-columns:1fr}
-  .steps{grid-template-columns:repeat(3,1fr);row-gap:38px}.steps:before{display:none}
   .inv-grid{grid-template-columns:1fr 1fr}
   .shops{grid-template-columns:1fr 1fr}
   .gal{grid-template-columns:repeat(3,1fr)}
@@ -336,7 +337,7 @@ footer a{color:#fff}
   .facts{grid-template-columns:1fr 1fr}
   .fact b{font-size:22px}
   .inv-card,.formcard{padding:26px 18px}
-  .steps{grid-template-columns:1fr 1fr}
+  .tl{grid-template-columns:1fr;gap:12px;padding:24px 20px}.tl .n{width:58px;height:58px;font-size:26px;line-height:58px}.tl h3{font-size:21px}
   .fgrid,.bgrid{grid-template-columns:1fr}
   .gal{grid-template-columns:repeat(2,1fr);gap:10px}
   .market .photo{min-height:320px}
@@ -632,21 +633,22 @@ footer a{color:#fff}
   </div>
 </section>
 
-<!-- PROCESS -->
+<!-- PROCESS (steps from Everguard's franchise process page, per Rob) -->
 <section class="section paper" id="process">
-  <div class="wrap center">
-    <span class="eyebrow">The Path to Ownership</span>
-    <h2 class="h2">Your Roadmap to Opening Day</h2>
-    <p class="lead">A general outline of how most franchise purchases work. The franchise team will confirm exact steps and timing for your market.</p>
-    <div class="steps">
-      <div class="step"><div class="n">1</div><h3>Inquire</h3><p>Tell us about your goals, your market and your capital.</p></div>
-      <div class="step"><div class="n">2</div><h3>Learn the Brand</h3><p>Speak with the franchise team and see how the model works.</p></div>
-      <div class="step"><div class="n">3</div><h3>Review the FDD</h3><p>Receive and review the Franchise Disclosure Document, including Items 7 and 19.</p></div>
-      <div class="step"><div class="n">4</div><h3>Meet the Team</h3><p>Talk with leadership and current owners. Ask everything.</p></div>
-      <div class="step"><div class="n">5</div><h3>Select a Site</h3><p>Work through site selection and lease with support.</p></div>
-      <div class="step"><div class="n">6</div><h3>Train &amp; Open</h3><p>Complete onboarding, build out, hire and open your doors.</p></div>
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">Next Steps</span>
+      <h2 class="h2">Six Steps to Ownership</h2>
+      <p class="lead">Here&rsquo;s what to expect after your first inquiry, from discovery to launching your franchise.</p>
     </div>
-    <p class="src-note">Outline for illustration. The brand describes a &ldquo;comprehensive step-by-step process&rdquo;; its specific steps and timing are not published, so the franchise team will confirm them.</p>
+    <ol class="timeline">
+      <li class="tl"><div class="n">01</div><div><span class="k">Learn the Brand</span><h3>See the Opportunity</h3><p>Get to know the Bazooka Charlie&rsquo;s business model: how our system, membership model and built-in support can help you build a scalable, in-demand barbershop business in your own market. We&rsquo;re not just another barbershop; we&rsquo;re building a business partnership together.</p></div></li>
+      <li class="tl"><div class="n">02</div><div><span class="k">Submit an Application</span><h3>Take the First Step</h3><p>You&rsquo;re ready to grow something that&rsquo;s yours, and we&rsquo;re ready to help. Fill out a quick application so we can learn about your goals, experience and vision. Together, we&rsquo;ll determine whether Bazooka Charlie&rsquo;s is the right fit for your path to ownership.</p><a class="inl" href="#final-form">Become a franchisee &rarr;</a></div></li>
+      <li class="tl"><div class="n">03</div><div><span class="k">Secure Your Area</span><h3>Territory Review</h3><p>Once approved, we&rsquo;ll help you identify the best available territory with strong growth potential. When your area is confirmed, you&rsquo;ll receive a Letter of Intent.</p><a class="inl" href="#market">See available markets &rarr;</a></div></li>
+      <li class="tl"><div class="n">04</div><div><span class="k">Unlock the Details</span><h3>Review the Franchise Disclosure Document</h3><p>Review our Franchise Disclosure Document (FDD), your full inside look at the business, from startup costs to ongoing support, so you can move forward with confidence. We believe in transparency, partnership and setting you up to win from day one.</p></div></li>
+      <li class="tl"><div class="n">05</div><div><span class="k">Your Inside Look</span><h3>Discovery Day: Meet the Team</h3><p>Discovery Day is where everything clicks. Visit us in person, meet the leadership team and see firsthand how our systems, technology and support come together. It&rsquo;s your chance to picture yourself running your own Bazooka Charlie&rsquo;s shop.</p></div></li>
+      <li class="tl"><div class="n">06</div><div><span class="k">Finalize and Launch</span><h3>It&rsquo;s Time to Build Your Business</h3><p>Once you sign your agreement, the journey officially begins: comprehensive training, hands-on onboarding and marketing launch support to get your business up and running. From there, it&rsquo;s your show, with Bazooka Charlie&rsquo;s backing you every step of the way.</p></div></li>
+    </ol>
   </div>
 </section>
 
