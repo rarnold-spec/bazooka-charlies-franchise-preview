@@ -116,14 +116,18 @@ input:focus,select:focus,textarea:focus{outline:3px solid rgba(250,178,38,.75);b
 .linkbtn{background:none;border:0;color:var(--navy);font:600 14px var(--body);text-decoration:underline;cursor:pointer;padding:4px 0;min-height:36px}
 .pform.done > *:not(.okmsg){display:none}
 
-/* Photo strip */
-.strip{background:var(--navy-xd);padding:0}
-.strip .tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:0}
-.strip figure{aspect-ratio:4/5}
-.strip figure{position:relative;overflow:hidden}
-.strip img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+/* Photo strip: slow infinite marquee */
+.strip{background:var(--navy-xd);padding:6px 0;overflow:hidden;position:relative}
+.strip-track{display:flex;width:max-content;animation:strip-roll 42s linear infinite;will-change:transform}
+.strip:hover .strip-track,.strip:active .strip-track,.strip.hold .strip-track{animation-play-state:paused}
+@keyframes strip-roll{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+.strip .tiles{display:flex;flex:none}
+.strip figure{position:relative;overflow:hidden;flex:none;width:340px;aspect-ratio:4/5;margin:0 6px 0 0;border-radius:4px;background:var(--navy)}
+.strip img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
 .strip figure:hover img{transform:scale(1.05)}
 .strip figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 12px;background:linear-gradient(transparent,rgba(0,22,41,.92));color:#fff;font:600 12px var(--body);letter-spacing:.14em;text-transform:uppercase}
+@media (max-width:760px){.strip figure{width:270px}}
+@media (prefers-reduced-motion:reduce){.strip{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}.strip-track{animation:none}.strip .tiles[aria-hidden]{display:none}.strip figure{scroll-snap-align:start}}
 
 /* Stats */
 .stats{background-color:var(--red);background-image:var(--stars);color:#fff;padding:52px 0 30px;position:relative}
@@ -308,8 +312,6 @@ footer a{color:#fff}
   header .btn.hd{display:none}
   .hero-inner{grid-template-columns:1fr;grid-template-areas:"copy" "form" "proof";gap:34px;padding:52px 0 70px}
   .hero-copy{align-self:auto}
-  .strip .tiles{grid-template-columns:repeat(5,72%);overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
-  .strip figure{scroll-snap-align:start}
   .adv,.cand{grid-template-columns:1fr 1fr}
   .market,.support,.apply-grid,.foot{grid-template-columns:1fr}
   .inv-grid{grid-template-columns:1fr 1fr}
@@ -420,12 +422,27 @@ footer a{color:#fff}
 
 <!-- PHOTO STRIP -->
 <section class="strip" aria-label="Inside Bazooka Charlie's shops">
-  <div class="tiles">
-    <figure><img src="assets/fb-kids-haircut-03.webp" alt="A barber cleaning up a client's neckline with clippers" width="864" height="1080" style="object-position:45% 40%"><figcaption>Clean necklines</figcaption></figure>
-    <figure><img src="assets/fb-fade-action-04.webp" alt="A barber cutting a client's hair in a red chair beneath vintage war-poster prints" width="864" height="1080" style="object-position:40% 50%"><figcaption>Vintage vibe</figcaption></figure>
-    <figure><img src="assets/fb-interior-shave-07.webp" alt="A hot towel straight-razor shave" loading="lazy" width="864" height="1080" style="object-position:50% 40%"><figcaption>Hot towel shave</figcaption></figure>
-    <figure><img src="assets/fb-hot-shave-06.webp" alt="Close-up of a gold clipper fade" loading="lazy" width="864" height="1080" style="object-position:45% 50%"><figcaption>Precision fades</figcaption></figure>
-    <figure><img src="assets/fb-interior-haircut-02.webp" alt="A barber with clippers working on a client in a striped cape" loading="lazy" width="864" height="1080" style="object-position:30% 35%"><figcaption>Skilled barbers</figcaption></figure>
+  <div class="strip-track">
+    <div class="tiles">
+      <figure><img src="assets/fb-kids-haircut-03.webp" alt="A barber cleaning up a client's neckline with clippers" width="864" height="1080" style="object-position:45% 40%"><figcaption>Clean necklines</figcaption></figure>
+      <figure><img src="assets/fb-fade-action-04.webp" alt="A barber cutting a client's hair in a red chair beneath vintage war-poster prints" width="864" height="1080" style="object-position:40% 50%"><figcaption>Vintage vibe</figcaption></figure>
+      <figure><img src="assets/fb-interior-shave-07.webp" alt="A hot towel straight-razor shave" width="864" height="1080" style="object-position:50% 40%"><figcaption>Hot towel shave</figcaption></figure>
+      <figure><img src="assets/fb-hot-shave-06.webp" alt="Close-up of a gold clipper fade" width="864" height="1080" style="object-position:45% 50%"><figcaption>Precision fades</figcaption></figure>
+      <figure><img src="assets/fb-interior-haircut-02.webp" alt="A barber with clippers working on a client in a striped cape" width="864" height="1080" style="object-position:30% 35%"><figcaption>Skilled barbers</figcaption></figure>
+      <figure><img src="assets/fb-tintype-wall-cut-09.webp" alt="A barber scissor-cutting a young client's hair" width="864" height="1080" style="object-position:40% 38%"><figcaption>Scissor work</figcaption></figure>
+      <figure><img src="assets/fb-woman-barber-10.webp" alt="A barber in a cap cutting a young client's hair beside vintage wall signs" width="864" height="1080" style="object-position:45% 35%"><figcaption>Next-gen clients</figcaption></figure>
+      <figure><img src="assets/g32.jpg" alt="A barber working on a client in a red cape" width="900" height="1200" style="object-position:50% 40%"><figcaption>Chair time</figcaption></figure>
+    </div>
+    <div class="tiles" aria-hidden="true">
+      <figure><img src="assets/fb-kids-haircut-03.webp" alt="" width="864" height="1080" style="object-position:45% 40%"><figcaption>Clean necklines</figcaption></figure>
+      <figure><img src="assets/fb-fade-action-04.webp" alt="" width="864" height="1080" style="object-position:40% 50%"><figcaption>Vintage vibe</figcaption></figure>
+      <figure><img src="assets/fb-interior-shave-07.webp" alt="" width="864" height="1080" style="object-position:50% 40%"><figcaption>Hot towel shave</figcaption></figure>
+      <figure><img src="assets/fb-hot-shave-06.webp" alt="" width="864" height="1080" style="object-position:45% 50%"><figcaption>Precision fades</figcaption></figure>
+      <figure><img src="assets/fb-interior-haircut-02.webp" alt="" width="864" height="1080" style="object-position:30% 35%"><figcaption>Skilled barbers</figcaption></figure>
+      <figure><img src="assets/fb-tintype-wall-cut-09.webp" alt="" width="864" height="1080" style="object-position:40% 38%"><figcaption>Scissor work</figcaption></figure>
+      <figure><img src="assets/fb-woman-barber-10.webp" alt="" width="864" height="1080" style="object-position:45% 35%"><figcaption>Next-gen clients</figcaption></figure>
+      <figure><img src="assets/g32.jpg" alt="" width="900" height="1200" style="object-position:50% 40%"><figcaption>Chair time</figcaption></figure>
+    </div>
   </div>
 </section>
 
@@ -774,5 +791,6 @@ footer a{color:#fff}
 })();
 
 </script>
+<script>(function(){var s=document.querySelector('.strip');if(!s)return;var on=function(){s.classList.add('hold')},off=function(){s.classList.remove('hold')};s.addEventListener('touchstart',on,{passive:true});s.addEventListener('touchend',off);s.addEventListener('touchcancel',off);})();</script>
 </body>
 </html>
