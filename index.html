@@ -77,12 +77,12 @@ header .btn{padding:13px 20px;font-size:12px;min-height:44px}
 
 /* Hero */
 .hero{position:relative;color:#fff;background:var(--navy-xd);overflow:hidden}
-.hero .bg{position:absolute;inset:0;background:var(--navy-xd) url(assets/bc-hero-reel-poster.jpg) center/cover no-repeat}
+.hero .bg{position:absolute;inset:0;z-index:0;isolation:isolate;background:var(--navy-xd) url(assets/bc-hero-reel-poster.jpg) center/cover no-repeat}
 .hero .bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 @media (prefers-reduced-motion:reduce){.hero .bg video{display:none}}
-.hero .bg:after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(100deg,rgba(0,22,41,.96) 0%,rgba(0,22,41,.86) 48%,rgba(0,22,41,.62) 100%),linear-gradient(180deg,rgba(0,22,41,.35),rgba(0,22,41,.15) 40%,rgba(0,22,41,.7))}
+.hero .bg:after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(100deg,rgba(0,22,41,.94) 0%,rgba(0,22,41,.82) 46%,rgba(0,22,41,.5) 100%),linear-gradient(180deg,rgba(0,22,41,.3),rgba(0,22,41,.1) 40%,rgba(0,22,41,.6))}
 @media (max-width:767px){.hero .bg:after{background:linear-gradient(180deg,rgba(0,22,41,.82),rgba(0,22,41,.9) 45%,rgba(0,22,41,.97))}}
-.hero-inner{position:relative;display:grid;grid-template-columns:1.05fr .95fr;grid-template-areas:"copy form" "proof form";gap:28px 64px;align-items:center;padding:76px 0 92px}
+.hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;grid-template-areas:"copy form" "proof form";gap:28px 64px;align-items:center;padding:76px 0 92px}
 .hero-copy{grid-area:copy;align-self:end}
 .hero-form{grid-area:form}
 .hero-proof{grid-area:proof;align-self:start}
@@ -608,7 +608,7 @@ footer a{color:#fff}
       <figure><img src="assets/fb-tintype-wall-cut-09.webp" alt="A barber cutting a young client's hair with scissors" loading="lazy" width="864" height="1080" style="object-position:40% 40%"><figcaption>Scissor work</figcaption></figure>
       <figure><img src="assets/g29.jpg" alt="Barbers and clients along a busy shop floor" loading="lazy" width="900" height="1349" style="object-position:50% 40%"><figcaption>Full floor</figcaption></figure>
       <figure><img src="assets/fb-woman-barber-10.webp" alt="A barber in a cap cutting a young client's hair beside vintage wall signs" loading="lazy" width="864" height="1080" style="object-position:50% 35%"><figcaption>Next-gen clients</figcaption></figure>
-      <figure><img src="assets/g39.jpg" alt="A barber trimming a client's hair under colorful posters" loading="lazy" width="900" height="1200" style="object-position:50% 40%"><figcaption>Poster wall</figcaption></figure>
+      <figure><img src="assets/fb-kids-haircut-03.webp" alt="A barber cleaning up a client's neckline with clippers in a white-tile shop" loading="lazy" width="864" height="1080" style="object-position:45% 40%"><figcaption>Clean necklines</figcaption></figure>
       <figure><img src="assets/fb-fade-action-04.webp" alt="A barber cutting a client's hair in a red chair beneath vintage war-poster prints" loading="lazy" width="864" height="1080" style="object-position:40% 50%"><figcaption>Vintage vibe</figcaption></figure>
       <figure><img src="assets/g32.jpg" alt="A barber working on a client in a red cape" loading="lazy" width="900" height="1200" style="object-position:50% 40%"><figcaption>Chair time</figcaption></figure>
       <figure><img src="assets/fb-hot-shave-06.webp" alt="Close-up of a gold clipper fade" loading="lazy" width="864" height="1080" style="object-position:45% 50%"><figcaption>Clean fades</figcaption></figure>
