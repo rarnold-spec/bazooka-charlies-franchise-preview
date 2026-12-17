@@ -77,8 +77,11 @@ header .btn{padding:13px 20px;font-size:12px;min-height:44px}
 
 /* Hero */
 .hero{position:relative;color:#fff;background:var(--navy-xd);overflow:hidden}
-.hero .bg{position:absolute;inset:0;background:url(assets/hero-beard-trim.jpg) center/cover no-repeat}
-.hero .bg:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(0,22,41,.97) 0%,rgba(0,22,41,.88) 46%,rgba(0,22,41,.55) 100%)}
+.hero .bg{position:absolute;inset:0;background:var(--navy-xd) url(assets/bc-hero-reel-poster.jpg) center/cover no-repeat}
+.hero .bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media (prefers-reduced-motion:reduce){.hero .bg video{display:none}}
+.hero .bg:after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(100deg,rgba(0,22,41,.96) 0%,rgba(0,22,41,.86) 48%,rgba(0,22,41,.62) 100%),linear-gradient(180deg,rgba(0,22,41,.35),rgba(0,22,41,.15) 40%,rgba(0,22,41,.7))}
+@media (max-width:767px){.hero .bg:after{background:linear-gradient(180deg,rgba(0,22,41,.82),rgba(0,22,41,.9) 45%,rgba(0,22,41,.97))}}
 .hero-inner{position:relative;display:grid;grid-template-columns:1.05fr .95fr;grid-template-areas:"copy form" "proof form";gap:28px 64px;align-items:center;padding:76px 0 92px}
 .hero-copy{grid-area:copy;align-self:end}
 .hero-form{grid-area:form}
@@ -115,7 +118,8 @@ input:focus,select:focus,textarea:focus{outline:3px solid rgba(250,178,38,.75);b
 
 /* Photo strip */
 .strip{background:var(--navy-xd);padding:0}
-.strip .tiles{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1fr;gap:0;height:340px}
+.strip .tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:0}
+.strip figure{aspect-ratio:4/5}
 .strip figure{position:relative;overflow:hidden}
 .strip img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
 .strip figure:hover img{transform:scale(1.05)}
@@ -135,7 +139,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid rgba(250,178,38,.75);b
 .adv{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:56px}
 .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-s);transition:transform .25s,box-shadow .25s;display:flex;flex-direction:column}
 .card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
-.card .ph-img{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--navy)}
+.card .ph-img{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--navy)}
 .card .ph-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
 .card:hover .ph-img img{transform:scale(1.06)}
 .card .ph-img:after{content:"";position:absolute;inset:auto 0 0 0;height:44%;background:linear-gradient(transparent,rgba(0,22,41,.55))}
@@ -193,7 +197,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid rgba(250,178,38,.75);b
 .i19-top h3{font:400 28px/1.08 var(--display);text-transform:uppercase;margin-bottom:12px;color:#fff}
 .i19-top h3 span{color:var(--gold)}
 .i19-top p{color:#e1e9f0;font-size:16px;margin-bottom:22px}
-.i19-top .pic{background:url(assets/shop-floor-wide.jpg) center/cover;min-height:240px;position:relative}
+.i19-top .pic{background:url(assets/fb-tintype-wall-cut-09.webp) 50% 32%/cover;min-height:240px;position:relative}
 .i19-top .pic:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--navy),rgba(0,34,61,0) 55%)}
 .i19-grid{display:grid;grid-template-columns:repeat(3,1fr)}
 .i19-grid .cell{padding:26px 24px;border-right:1px solid var(--line);text-align:center}
@@ -232,9 +236,9 @@ input:focus,select:focus,textarea:focus{outline:3px solid rgba(250,178,38,.75);b
 .badges img{height:92px;width:auto;filter:drop-shadow(0 8px 14px rgba(0,0,0,.4))}
 
 /* Gallery */
-.gal{columns:4;column-gap:14px;margin-top:52px}
-.gal figure{break-inside:avoid;margin-bottom:14px;border-radius:12px;overflow:hidden;position:relative;box-shadow:var(--shadow-s);border:4px solid #fff;background:#fff}
-.gal img{width:100%;transition:transform .6s}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:52px}
+.gal figure{aspect-ratio:4/5;margin:0;border-radius:12px;overflow:hidden;position:relative;box-shadow:var(--shadow-s);border:4px solid #fff;background:#fff}
+.gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
 .gal figure:hover img{transform:scale(1.04)}
 .gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 12px 10px;background:linear-gradient(transparent,rgba(0,22,41,.9));color:#fff;font:600 11.5px var(--body);letter-spacing:.12em;text-transform:uppercase}
 .gal-cta{text-align:center;margin-top:34px}
@@ -268,7 +272,7 @@ details[open] summary{border-bottom:1px solid var(--line);background:#fbf8f1}
 
 /* Final apply */
 .apply{background-color:var(--red-d);color:#fff;overflow:hidden}
-.apply:before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(111,24,28,.96),rgba(0,34,61,.86)),url(assets/shop-floor-wide.jpg) center/cover}
+.apply:before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(111,24,28,.96),rgba(0,34,61,.86)),url(assets/fb-fade-action-04.webp) 50% 40%/cover}
 .apply .wrap{position:relative}
 .apply-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:60px;align-items:start}
 .apply h2{color:#fff}
@@ -277,6 +281,7 @@ details[open] summary{border-bottom:1px solid var(--line);background:#fbf8f1}
 .apply .pts li{display:flex;gap:12px;color:#fff;font-size:16px}
 .apply .pts li:before{content:"\2605";color:var(--gold)}
 .apply .contact{margin-top:26px;padding:18px 20px;border:1.5px solid rgba(255,255,255,.55);border-radius:10px;font-size:14.5px;color:#fff;background:rgba(0,0,0,.18)}
+.apply .team img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
 .apply .team{margin-top:28px;border-radius:12px;overflow:hidden;border:5px solid #fff;box-shadow:0 20px 50px rgba(0,0,0,.4);max-width:420px}
 .formcard{background:#fff;color:var(--ink);border-radius:var(--radius);padding:36px;box-shadow:0 34px 80px rgba(0,0,0,.45);border-top:8px solid var(--gold)}
 
@@ -301,14 +306,14 @@ footer a{color:#fff}
   header .btn.hd{display:none}
   .hero-inner{grid-template-columns:1fr;grid-template-areas:"copy" "form" "proof";gap:34px;padding:52px 0 70px}
   .hero-copy{align-self:auto}
-  .strip .tiles{grid-template-columns:repeat(5,72%);overflow-x:auto;scroll-snap-type:x mandatory;height:300px;-webkit-overflow-scrolling:touch}
+  .strip .tiles{grid-template-columns:repeat(5,72%);overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
   .strip figure{scroll-snap-align:start}
   .adv,.cand{grid-template-columns:1fr 1fr}
   .market,.support,.apply-grid,.foot{grid-template-columns:1fr}
   .steps{grid-template-columns:repeat(3,1fr);row-gap:38px}.steps:before{display:none}
   .inv-grid{grid-template-columns:1fr 1fr}
   .shops{grid-template-columns:1fr 1fr}
-  .gal{columns:3}
+  .gal{grid-template-columns:repeat(3,1fr)}
   .i19-top{grid-template-columns:1fr}.i19-top .pic{min-height:180px;order:-1}.i19-top .pic:before{background:linear-gradient(0deg,var(--navy),rgba(0,34,61,0) 70%)}
   .collage{min-height:520px;margin-bottom:10px}
   .bgrid{grid-template-columns:1fr 1fr}
@@ -333,7 +338,7 @@ footer a{color:#fff}
   .inv-card,.formcard{padding:26px 18px}
   .steps{grid-template-columns:1fr 1fr}
   .fgrid,.bgrid{grid-template-columns:1fr}
-  .gal{columns:2}
+  .gal{grid-template-columns:repeat(2,1fr);gap:10px}
   .market .photo{min-height:320px}
   .collage{min-height:440px}
   .card h3{max-width:100%}
@@ -378,7 +383,13 @@ footer a{color:#fff}
 <main>
 <!-- HERO: headline, then compact inquiry form (form #1) -->
 <section class="hero">
-  <div class="bg" role="img" aria-label="A barber trimming a client's beard in a Bazooka Charlie's shop"></div>
+  <div class="bg" aria-hidden="true">
+    <!-- Hero reel: Bazooka Charlie's own homepage video (bazookacharlies.com/video/), muted, looping, audio stripped -->
+    <video autoplay muted loop playsinline preload="auto" poster="assets/bc-hero-reel-poster.jpg" disablepictureinpicture disableremoteplayback>
+      <source src="assets/bc-hero-reel-mobile.mp4" media="(max-width: 767px)" type="video/mp4">
+      <source src="assets/bc-hero-reel.mp4" type="video/mp4">
+    </video>
+  </div>
   <div class="wrap hero-inner">
     <div class="hero-copy">
       <span class="pill">&#9733; Barbershop Franchise &middot; Franchising Since 2023</span>
@@ -409,11 +420,11 @@ footer a{color:#fff}
 <!-- PHOTO STRIP -->
 <section class="strip" aria-label="Inside Bazooka Charlie's shops">
   <div class="tiles">
-    <figure><img src="assets/shop-desk-wide.jpg" alt="The front desk and sign inside a Bazooka Charlie's shop" width="1600" height="1068"><figcaption>The front desk</figcaption></figure>
-    <figure><img src="assets/g30.jpg" alt="A barber working in a red chair beneath vintage posters" loading="lazy" width="900" height="1349"><figcaption>Vintage vibe</figcaption></figure>
-    <figure><img src="assets/g33.jpg" alt="Barbers at work on a busy shop floor" loading="lazy" width="900" height="1200"><figcaption>Busy floor</figcaption></figure>
-    <figure><img src="assets/g36.jpg" alt="A stylist cutting a young client's hair" loading="lazy" width="900" height="1200"><figcaption>Kids welcome</figcaption></figure>
-    <figure><img src="assets/g20.jpg" alt="A barber giving a skin fade" loading="lazy" width="900" height="1349"><figcaption>Precision cuts</figcaption></figure>
+    <figure><img src="assets/fb-kids-haircut-03.webp" alt="A barber cleaning up a client's neckline with clippers" width="864" height="1080" style="object-position:45% 40%"><figcaption>Clean necklines</figcaption></figure>
+    <figure><img src="assets/fb-fade-action-04.webp" alt="A barber cutting a client's hair in a red chair beneath vintage war-poster prints" width="864" height="1080" style="object-position:40% 50%"><figcaption>Vintage vibe</figcaption></figure>
+    <figure><img src="assets/fb-interior-shave-07.webp" alt="A hot towel straight-razor shave" loading="lazy" width="864" height="1080" style="object-position:50% 40%"><figcaption>Hot towel shave</figcaption></figure>
+    <figure><img src="assets/fb-hot-shave-06.webp" alt="Close-up of a gold clipper fade" loading="lazy" width="864" height="1080" style="object-position:45% 50%"><figcaption>Precision fades</figcaption></figure>
+    <figure><img src="assets/fb-interior-haircut-02.webp" alt="A barber with clippers working on a client in a striped cape" loading="lazy" width="864" height="1080" style="object-position:30% 35%"><figcaption>Skilled barbers</figcaption></figure>
   </div>
 </section>
 
@@ -439,12 +450,12 @@ footer a{color:#fff}
       <p class="lead">Skilled barbers, consistent haircuts and a shop that feels like nowhere else. Built on traditional barbering values with a modern membership engine.</p>
     </div>
     <div class="adv">
-      <article class="card"><div class="ph-img"><img src="assets/team-front-desk.jpg" alt="The team behind the Bazooka Charlie's front desk" loading="lazy" width="1400" height="1025"><img class="bdg" src="assets/ribbon.png" alt="" aria-hidden="true" style="width:84px;height:auto;object-fit:contain"></div><div class="body"><h3>Recurring Memberships</h3><p>A monthly membership program with 18 membership options keeps clients coming back, and gives owners a steady, recurring revenue stream.</p></div></article>
-      <article class="card"><div class="ph-img"><img src="assets/shop-floor-wide.jpg" alt="A spacious Bazooka Charlie's shop floor with red chairs" loading="lazy" width="1600" height="1068"><img class="bdg" src="assets/shield-scissors.png" alt="" aria-hidden="true" style="width:84px;height:auto;object-fit:contain"></div><div class="body"><h3>Room to Earn</h3><p>Shops run 1,200 to 2,000 square feet and can seat up to 20 licensed barbers and stylists, giving you more earning capacity than smaller concepts.</p></div></article>
-      <article class="card"><div class="ph-img"><img src="assets/g36.jpg" alt="A stylist giving a kid a haircut" loading="lazy" width="900" height="1200" style="object-position:50% 30%"><img class="bdg" src="assets/team-first.png" alt="" aria-hidden="true" style="width:104px;height:auto;object-fit:contain"></div><div class="body"><h3>The Whole Family</h3><p>Men, women and kids all have a chair. 27 services, from skin fades and classic cuts to beard work and kids' cuts, widen your customer base.</p></div></article>
-      <article class="card"><div class="ph-img"><img src="assets/g17.jpg" alt="The Bazooka Charlie's team at the front desk" loading="lazy" width="900" height="1349" style="object-position:50% 40%"><img class="bdg" src="assets/support-training.png" alt="" aria-hidden="true" style="width:104px;height:auto;object-fit:contain"></div><div class="body"><h3>Systems &amp; Support</h3><p>A step-by-step onboarding process, established systems and resources, and site selection support help you hit the ground running.</p></div></article>
+      <article class="card"><div class="ph-img"><img src="assets/fb-team-community-01.webp" alt="Smiling Bazooka Charlie's team members and a client inside the shop" loading="lazy" width="864" height="1080" style="object-position:50% 72%"><img class="bdg" src="assets/ribbon.png" alt="" aria-hidden="true" style="width:84px;height:auto;object-fit:contain"></div><div class="body"><h3>Recurring Memberships</h3><p>A monthly membership program with 18 membership options keeps clients coming back, and gives owners a steady, recurring revenue stream.</p></div></article>
+      <article class="card"><div class="ph-img"><img src="assets/g36.jpg" alt="A barber scissor-cutting a client's fade" loading="lazy" width="900" height="1200" style="object-position:50% 35%"><img class="bdg" src="assets/shield-scissors.png" alt="" aria-hidden="true" style="width:84px;height:auto;object-fit:contain"></div><div class="body"><h3>Room to Earn</h3><p>Shops run 1,200 to 2,000 square feet and can seat up to 20 licensed barbers and stylists, giving you more earning capacity than smaller concepts.</p></div></article>
+      <article class="card"><div class="ph-img"><img src="assets/fb-scissor-cut-05.webp" alt="A barber giving a young client a haircut beneath vintage signs" loading="lazy" width="864" height="1080" style="object-position:45% 30%"><img class="bdg" src="assets/team-first.png" alt="" aria-hidden="true" style="width:104px;height:auto;object-fit:contain"></div><div class="body"><h3>The Whole Family</h3><p>Men, women and kids all have a chair. 27 services, from skin fades and classic cuts to beard work and kids' cuts, widen your customer base.</p></div></article>
+      <article class="card"><div class="ph-img"><img src="assets/fb-interior-haircut-02.webp" alt="A barber with clippers working on a client in a striped cape" loading="lazy" width="864" height="1080" style="object-position:30% 30%"><img class="bdg" src="assets/support-training.png" alt="" aria-hidden="true" style="width:104px;height:auto;object-fit:contain"></div><div class="body"><h3>Systems &amp; Support</h3><p>A step-by-step onboarding process, established systems and resources, and site selection support help you hit the ground running.</p></div></article>
       <article class="card"><div class="ph-img"><img src="assets/aerial-shop.jpg" alt="Aerial view of a Bazooka Charlie's shop and its parking lot" loading="lazy" width="1600" height="900"><img class="bdg" src="assets/growth-opportunity.png" alt="" aria-hidden="true" style="width:104px;height:auto;object-fit:contain"></div><div class="body"><h3>Built to Scale</h3><p>Multi-unit ownership is encouraged. Proprietary software and in-shop cameras support remote management as you grow.</p></div></article>
-      <article class="card"><div class="ph-img"><img src="assets/g34.jpg" alt="A red barber chair in front of a wall of vintage posters" loading="lazy" width="900" height="1200" style="object-position:50% 35%"><img class="bdg" src="assets/star-wings.png" alt="" aria-hidden="true" style="width:104px;height:auto;object-fit:contain"></div><div class="body"><h3>A Brand With a Story</h3><p>Named for Lt. Col. Charles &ldquo;Bazooka Charlie&rdquo; Carpenter, a WWII Army pilot. Bold, proud and Unapologetically American.</p></div></article>
+      <article class="card"><div class="ph-img"><img src="assets/fb-interior-shave-07.webp" alt="A hot towel straight-razor shave" loading="lazy" width="864" height="1080" style="object-position:50% 35%"><img class="bdg" src="assets/star-wings.png" alt="" aria-hidden="true" style="width:104px;height:auto;object-fit:contain"></div><div class="body"><h3>A Brand With a Story</h3><p>Named for Lt. Col. Charles &ldquo;Bazooka Charlie&rdquo; Carpenter, a WWII Army pilot. Bold, proud and Unapologetically American.</p></div></article>
     </div>
     <p class="src-note center">Sources: bazookacharlies.com; brand franchise descriptions on franchise.com and franchisegator.com; Franchise Dictionary Magazine (2024) for software and camera details. Photos: bazookacharlies.com.</p>
   </div>
@@ -564,9 +575,9 @@ footer a{color:#fff}
 <section class="section dark" id="support">
   <div class="wrap support">
     <div class="collage" aria-label="Photos from inside Bazooka Charlie's shops">
-      <img class="a" src="assets/chair-shave.jpg" alt="A barber performing a straight razor shave" loading="lazy" width="900" height="470">
-      <img class="b" src="assets/g19.jpg" alt="A stylist cutting hair at a station" loading="lazy" width="900" height="1349">
-      <img class="c" src="assets/shop-desk-wide.jpg" alt="The front desk and team" loading="lazy" width="1600" height="1068">
+      <img class="a" src="assets/fb-kids-haircut-03.webp" alt="A barber cleaning up a client's neckline with clippers in a white-tile shop" loading="lazy" width="864" height="1080" style="object-position:45% 40%">
+      <img class="b" src="assets/fb-woman-barber-10.webp" alt="A barber in a cap cutting a young client's hair beside vintage wall signs" loading="lazy" width="864" height="1080" style="object-position:45% 35%">
+      <img class="c" src="assets/fb-tintype-wall-cut-09.webp" alt="A barber cutting a young client's hair with scissors" loading="lazy" width="864" height="1080" style="object-position:40% 38%">
     </div>
     <div>
       <span class="eyebrow">Support &amp; Training</span>
@@ -593,16 +604,16 @@ footer a{color:#fff}
       <p class="lead">Red chairs, vintage posters, a full floor of working barbers and stylists. This is the energy you'd be bringing to your city.</p>
     </div>
     <div class="gal">
-      <figure><img src="assets/g32.jpg" alt="A barber working on a client in a red cape" loading="lazy" width="900" height="1200"><figcaption>Chair time</figcaption></figure>
-      <figure><img src="assets/g29.jpg" alt="Barbers and clients along a busy shop floor" loading="lazy" width="900" height="1349"><figcaption>Full floor</figcaption></figure>
-      <figure><img src="assets/products-wide.jpg" alt="Grooming products on a wooden shelf" loading="lazy" width="1400" height="935"><figcaption>Retail shelf</figcaption></figure>
-      <figure><img src="assets/g38.jpg" alt="Close-up of scissors during a haircut" loading="lazy" width="900" height="1200"><figcaption>Scissor work</figcaption></figure>
-      <figure><img src="assets/g39.jpg" alt="A barber trimming a client's hair under colorful posters" loading="lazy" width="900" height="1200"><figcaption>Poster wall</figcaption></figure>
-      <figure><img src="assets/g40.jpg" alt="A young client in a colorful cape getting a cut" loading="lazy" width="900" height="1200"><figcaption>Next-gen clients</figcaption></figure>
-      <figure><img src="assets/g35.jpg" alt="A stylist giving a young client a haircut" loading="lazy" width="900" height="1200"><figcaption>Family friendly</figcaption></figure>
-      <figure><img src="assets/g31.jpg" alt="A barber in a red-chair station" loading="lazy" width="900" height="1349"><figcaption>Station life</figcaption></figure>
+      <figure><img src="assets/fb-interior-shave-07.webp" alt="A hot towel straight-razor shave" loading="lazy" width="864" height="1080" style="object-position:50% 40%"><figcaption>Hot towel shave</figcaption></figure>
+      <figure><img src="assets/fb-tintype-wall-cut-09.webp" alt="A barber cutting a young client's hair with scissors" loading="lazy" width="864" height="1080" style="object-position:40% 40%"><figcaption>Scissor work</figcaption></figure>
+      <figure><img src="assets/g29.jpg" alt="Barbers and clients along a busy shop floor" loading="lazy" width="900" height="1349" style="object-position:50% 40%"><figcaption>Full floor</figcaption></figure>
+      <figure><img src="assets/fb-woman-barber-10.webp" alt="A barber in a cap cutting a young client's hair beside vintage wall signs" loading="lazy" width="864" height="1080" style="object-position:50% 35%"><figcaption>Next-gen clients</figcaption></figure>
+      <figure><img src="assets/g39.jpg" alt="A barber trimming a client's hair under colorful posters" loading="lazy" width="900" height="1200" style="object-position:50% 40%"><figcaption>Poster wall</figcaption></figure>
+      <figure><img src="assets/fb-fade-action-04.webp" alt="A barber cutting a client's hair in a red chair beneath vintage war-poster prints" loading="lazy" width="864" height="1080" style="object-position:40% 50%"><figcaption>Vintage vibe</figcaption></figure>
+      <figure><img src="assets/g32.jpg" alt="A barber working on a client in a red cape" loading="lazy" width="900" height="1200" style="object-position:50% 40%"><figcaption>Chair time</figcaption></figure>
+      <figure><img src="assets/fb-hot-shave-06.webp" alt="Close-up of a gold clipper fade" loading="lazy" width="864" height="1080" style="object-position:45% 50%"><figcaption>Clean fades</figcaption></figure>
     </div>
-    <p class="src-note center">Photos from bazookacharlies.com.</p>
+    <p class="src-note center">Photos from Bazooka Charlie&rsquo;s Facebook page and bazookacharlies.com.</p>
     <div class="gal-cta"><a class="btn btn-red btn-lg" href="#final-form" data-cta>Become a Franchisee <span aria-hidden="true">&rarr;</span></a></div>
   </div>
 </section>
@@ -666,7 +677,7 @@ footer a{color:#fff}
       <p class="lead">Franchise opportunities and availability vary by market. Tell us where you want to build and a franchise specialist will follow up.</p>
       <ul class="pts"><li>Multiple markets available</li><li>Established systems and resources</li><li>Site selection support</li></ul>
       <div class="contact">Franchise team phone and email: to be added at launch.</div>
-      <div class="team"><img src="assets/team-front-desk.jpg" alt="The Bazooka Charlie's team at the front desk" loading="lazy" width="1400" height="1025"></div>
+      <div class="team"><img src="assets/fb-team-community-01.webp" alt="Smiling Bazooka Charlie's team members and a client inside the shop" loading="lazy" width="864" height="1080" style="object-position:50% 72%"></div>
     </div>
     <div class="formcard" id="final-form" data-form-zone>
       <h3 class="fcard-h">Become a Franchisee</h3>
